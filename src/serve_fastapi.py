@@ -22,6 +22,11 @@ ANOM = None
 MODEL_FEATURES = None
 
 
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "Energy Forecast API", "routes": ["/health", "/predict", "/predict_24h", "/summary", "/anomaly"]}
+
+
 @app.on_event("startup")
 def load_models():
     global MODEL, ANOM, MODEL_FEATURES
